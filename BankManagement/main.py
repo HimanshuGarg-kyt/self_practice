@@ -2,6 +2,7 @@ import json
 import random
 import string
 from pathlib import Path
+import numpy as np
 
 class BankAccount:
     data = []
@@ -24,10 +25,10 @@ class BankAccount:
 
     @classmethod
     def __update(cls):
-        with open(BankAccount.database,"w") as fs:
+        with open(BankAccount.database,"a") as fs:
             fs.write(json.dumps(BankAccount.data))
 
-    def createacoount(self):
+    def createaccount(self):
         try:
             info = {
                 "name" : input("enter your name : ") ,
@@ -59,8 +60,15 @@ class BankAccount:
                 BankAccount.data.append(info)
                 BankAccount.__update()
 
+    def deposit(self):
+        accountno = int(input('Enter your account number : '))
+        for i in self.data:
+            if i["account_number"] == accountno:
+                break
+        else:
+            return f'account number {accountno} is incorrect'
 
-
+        
 
 
 while True:
@@ -78,4 +86,4 @@ while True:
 
     else:
         if a == 1:
-            user.createacoount()
+            user.createaccount()

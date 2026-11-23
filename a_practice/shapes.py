@@ -1,5 +1,3 @@
-import math
-
 class Circle:
     def __init__(self,radius):
         self.radius = radius
@@ -15,4 +13,4 @@ if __name__ == "__main__":
     c = Circle(5) 
     print(c.area(), c.circumference()) 
 else: 
-    pass
+    print('atfyhdhbj')
