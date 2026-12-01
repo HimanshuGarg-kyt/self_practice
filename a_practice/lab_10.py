@@ -1,4 +1,5 @@
 import time 
+import matplotlib.pyplot as plt
  
 def measure_time(func, arg, repeats=5, calls=1): 
     """Time of one call to func(arg), in milliseconds.""" 
@@ -26,4 +27,18 @@ def sum_loop(n):
         total += i
     return total
 
-print(measure_time(sum_loop,800000))
+f_1 = []
+f_2 = []
+for i in range(30):
+    f_1.append(time_once(sum_loop,100000))
+    f_2.append(time_once(sum_loop,200000))
+
+print(f_1,f_2)
+
+plt.boxplot([f_1,f_2])
+plt.ylabel('time (ms)')
+plt.xticks([1,2],['n = 100000','n = 200000'])
+plt.savefig("abc.png")
+plt.show()
+
+
